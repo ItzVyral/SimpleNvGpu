@@ -2,6 +2,7 @@
 #include "BootArgs.hpp"
 
 #include <IOKit/IORegistryEntry.h>
+#include <IOKit/IODeviceTreeSupport.h>   // gIODTPlane
 #include <libkern/c++/OSString.h>
 #include <libkern/c++/OSData.h>
 

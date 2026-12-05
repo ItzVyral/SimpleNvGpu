@@ -196,10 +196,10 @@ VkCullModeFlags SNMCullMode(MTLCullMode m) {
 }
 
 // Le viewport est inversé (hauteur négative) pour garder la convention Metal
-// « Y vers le haut » en NDC. Cette inversion inverse aussi le sens de rotation
-// apparent. TODO(test) : le test triangle (tests/triangle) vérifie l'orientation ;
-// si le culling est inversé, mettre kSNMSwapWinding à false.
-static const bool kSNMSwapWinding = true;
+// « Y vers le haut » en NDC. Mesuré en CI avec le test triangle (MoltenVK,
+// 2026-12-05) : sans inversion du winding, le culling correspond à Metal d'Apple
+// (face avant CCW visible) ; avec inversion, il était à l'envers.
+static const bool kSNMSwapWinding = false;
 
 VkFrontFace SNMFrontFace(MTLWinding w) {
     bool cw = (w == MTLWindingClockwise);

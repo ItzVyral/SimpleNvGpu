@@ -110,8 +110,10 @@ int main(int argc, const char **argv) {
             printf("culling incohérent : les deux orientations donnent le même résultat\n");
             allOk = 0;
         }
-        printf("orientation : face avant = %s (doit être identique entre Apple et SimpleNvMetal)\n",
-               visible[1] ? "CCW" : "CW");
+        // Référence mesurée sur Metal d'Apple (CI, 2026-12-05) : avec ces sommets
+        // anti-horaires et front = CCW, le triangle est de face (visible).
+        printf("orientation : face avant = %s (référence Apple : CCW)\n", visible[1] ? "CCW" : "CW");
+        if (!visible[1]) allOk = 0;
         printf("%s\n", allOk ? "TRIANGLE OK" : "TRIANGLE ÉCHEC (voir docs/metal-layer.md § Diagnostic)");
         return allOk ? 0 : 2;
     }

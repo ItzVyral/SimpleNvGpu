@@ -96,7 +96,7 @@ dans le code. **Aucun registre n'a été inventé.** Détails : [docs/architectu
 
 | Couche | Langage / technologie |
 |---|---|
-| Kext | C++17, IOKit (IOPCIDevice, IOFilterInterruptEventSource, IODMACommand, IOUserClient2022, IOFramebuffer) |
+| Kext | C++17, IOKit (IOPCIDevice, IOFilterInterruptEventSource, IODMACommand, IOUserClient, IOFramebuffer) |
 | Userspace | Rust 2021 (`libsnvg` + API C, `snvgd`, `air2spirv`/`airdump`), C (`snvgctl`) |
 | Couche Metal | Objective-C++ (ARC), protocoles Metal publics, Vulkan 1.3 (dynamic rendering, synchronization2, push descriptors), dyld interposing |
 | Shaders | AIR (LLVM bitcode) → SPIR-V ; GLSL + glslang pour les tests |

@@ -15,7 +15,7 @@
 | Lecture des mailboxes falcon | `NvGsp.cpp` | **implémenté** (lecture), bases [MEM] |
 | VBIOS, WPR meta, libos, cmdq/statq, RPC | `NvGsp.cpp` | **stub** : formats à recopier depuis open-gpu-kernel-modules |
 | Séquence de boot GSP (FSP ou booter) | `NvGsp::boot()` | **stub**, renvoie `kIOReturnUnsupported` |
-| IOUserClient (info, upload, prepare, boot, rd) | `SimpleNvUserClient.cpp` | **implémenté** (IOUserClient2022, root requis) |
+| IOUserClient (info, upload, prepare, boot, rd) | `SimpleNvUserClient.cpp` | **implémenté** (IOUserClient + table de dispatch, root requis) |
 | BO mémoire système + mapping userspace | `SimpleNvUserClient.cpp` (`clientMemoryForType`) | **implémenté** |
 | VM_BIND, canaux, exec, sync (uAPI, docs/uapi.md) | `SimpleNvUserClient.cpp` + `NvRm.cpp` | validation implémentée ; exécution **stub** (GSP requis) |
 | IOFramebuffer passthrough GOP | `SimpleNvFramebuffer.cpp` | **implémenté** : affichage non accéléré, mode unique |
@@ -70,7 +70,7 @@ Boot-args : ajoutez `-snvgfb`.
 
 ## Risques connus à tester en premier
 
-1. **IOUserClient2022** : si la compilation échoue sur ses symboles, je repasserai à `IOUserClient` classique.
+1. **IOUserClient** : IOUserClient2022 n'est pas exposé aux kexts (CI, SDK 15.5) ; on utilise la table `IOExternalMethodDispatch` classique.
 2. **IOGraphicsFamily** : la version `1.0.0` d'OSBundleLibraries peut être refusée. Donnez-moi la sortie de `kmutil libraries -p build/SimpleNvGpu.kext`.
 3. **Ordre des couleurs du GOP** : si les couleurs sont inversées (rouge ↔ bleu), corrigez `componentMasks`.
 4. **boot-args** : s'ils sont ignorés (nœud `/options` absent au moment du matching), dites-le-moi et je passerai à `PE_parse_boot_argn`.

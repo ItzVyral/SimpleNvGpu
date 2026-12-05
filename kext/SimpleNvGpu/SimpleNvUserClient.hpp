@@ -1,10 +1,10 @@
 // SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
 // SimpleNvGpu — IOUserClient (snvgctl, snvgd, et le backend NVK « snvg »).
 //
-// macOS 26 : IOUserClient2022 (dispatch table avec vérification des tailles,
-// verrouillage par défaut, donc les appels d'un même client sont sérialisés).
-// TODO(vérifier) : signatures exactes dans Kernel.framework/Headers/IOKit/IOUserClient.h
-// du SDK 26. Repli : hériter d'IOUserClient avec l'ancien externalMethod à 5 arguments.
+// IOUserClient classique avec table IOExternalMethodDispatch : IOKit vérifie le
+// nombre de scalaires et la taille des structures. (IOUserClient2022 n'est pas
+// exposé dans Kernel.framework du SDK : constaté par la CI avec le SDK 15.5.)
+// Les appels d'un client sont sérialisés par lock_.
 //
 // Chaque client possède ses BO (buffer objects), son espace d'adressage GPU et ses
 // canaux. Tout est libéré à la fermeture du client (ou si le processus meurt).
@@ -16,7 +16,7 @@
 
 class SimpleNvGpu;
 
-class SimpleNvUserClient : public IOUserClient2022 {
+class SimpleNvUserClient : public IOUserClient {
     OSDeclareDefaultStructors(SimpleNvUserClient);
 
 public:
@@ -26,7 +26,8 @@ public:
     void     stop(IOService *provider) override;
     void     free() override;
     IOReturn clientClose() override;
-    IOReturn externalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *args) override;
+    IOReturn externalMethod(uint32_t selector, IOExternalMethodArguments *args,
+                            IOExternalMethodDispatch *dispatch, OSObject *target, void *reference) override;
     IOReturn clientMemoryForType(UInt32 type, IOOptionBits *options, IOMemoryDescriptor **memory) override;
 
 private:
@@ -41,6 +42,7 @@ private:
     };
 
     SimpleNvGpu *gpu_       = nullptr;
+    IOLock      *lock_      = nullptr;   // sérialise les appels de ce client
     BoSlot      *bos_       = nullptr;   // index = handle - 1
     uint64_t     bytesUsed_ = 0;
     uint32_t     vaspace_   = 0;         // 0 = pas encore créé
@@ -71,5 +73,5 @@ private:
     static IOReturn sExec(OSObject *, void *, IOExternalMethodArguments *);
     static IOReturn sSyncWait(OSObject *, void *, IOExternalMethodArguments *);
 
-    static const IOExternalMethodDispatch2022 sMethods[kSnvgMethodCount];
+    static const IOExternalMethodDispatch sMethods[kSnvgMethodCount];
 };

@@ -4,23 +4,23 @@
 
 #define UC_LOG(fmt, ...) IOLog("SimpleNvGpu[uc]: " fmt "\n", ##__VA_ARGS__)
 
-OSDefineMetaClassAndStructors(SimpleNvUserClient, IOUserClient2022);
+OSDefineMetaClassAndStructors(SimpleNvUserClient, IOUserClient);
 
 // Champs : function, checkScalarInputCount, checkStructureInputSize,
-//          checkScalarOutputCount, checkStructureOutputSize, allowAsync, checkEntitlement
-const IOExternalMethodDispatch2022 SimpleNvUserClient::sMethods[kSnvgMethodCount] = {
-    /* 0  GetInfo        */ { &sGetInfo,        0, 0,                           0, sizeof(SnvgInfo),             false, nullptr },
-    /* 1  UploadFirmware */ { &sUploadFirmware, 1, kIOUCVariableStructureSize,  0, 0,                            false, nullptr },
-    /* 2  GspPrepare     */ { &sGspPrepare,     0, 0,                           0, 0,                            false, nullptr },
-    /* 3  GspBoot        */ { &sGspBoot,        0, 0,                           0, 0,                            false, nullptr },
-    /* 4  ReadReg        */ { &sReadReg,        1, 0,                           1, 0,                            false, nullptr },
-    /* 5  BoCreate       */ { &sBoCreate,       0, sizeof(SnvgBoCreateIn),      0, sizeof(SnvgBoCreateOut),      false, nullptr },
-    /* 6  BoDestroy      */ { &sBoDestroy,      1, 0,                           0, 0,                            false, nullptr },
-    /* 7  VmBind         */ { &sVmBind,         0, sizeof(SnvgVmBindIn),        0, 0,                            false, nullptr },
-    /* 8  ChannelCreate  */ { &sChannelCreate,  0, sizeof(SnvgChannelCreateIn), 0, sizeof(SnvgChannelCreateOut), false, nullptr },
-    /* 9  ChannelDestroy */ { &sChannelDestroy, 1, 0,                           0, 0,                            false, nullptr },
-    /* 10 Exec           */ { &sExec,           0, sizeof(SnvgExecIn),          1, 0,                            false, nullptr },
-    /* 11 SyncWait       */ { &sSyncWait,       3, 0,                           0, 0,                            false, nullptr },
+//          checkScalarOutputCount, checkStructureOutputSize
+const IOExternalMethodDispatch SimpleNvUserClient::sMethods[kSnvgMethodCount] = {
+    /* 0  GetInfo        */ { &sGetInfo,        0, 0,                           0, sizeof(SnvgInfo) },
+    /* 1  UploadFirmware */ { &sUploadFirmware, 1, kIOUCVariableStructureSize,  0, 0 },
+    /* 2  GspPrepare     */ { &sGspPrepare,     0, 0,                           0, 0 },
+    /* 3  GspBoot        */ { &sGspBoot,        0, 0,                           0, 0 },
+    /* 4  ReadReg        */ { &sReadReg,        1, 0,                           1, 0 },
+    /* 5  BoCreate       */ { &sBoCreate,       0, sizeof(SnvgBoCreateIn),      0, sizeof(SnvgBoCreateOut) },
+    /* 6  BoDestroy      */ { &sBoDestroy,      1, 0,                           0, 0 },
+    /* 7  VmBind         */ { &sVmBind,         0, sizeof(SnvgVmBindIn),        0, 0 },
+    /* 8  ChannelCreate  */ { &sChannelCreate,  0, sizeof(SnvgChannelCreateIn), 0, sizeof(SnvgChannelCreateOut) },
+    /* 9  ChannelDestroy */ { &sChannelDestroy, 1, 0,                           0, 0 },
+    /* 10 Exec           */ { &sExec,           0, sizeof(SnvgExecIn),          1, 0 },
+    /* 11 SyncWait       */ { &sSyncWait,       3, 0,                           0, 0 },
 };
 
 // ---------------------------------------------------------------------------
@@ -35,38 +35,38 @@ bool SimpleNvUserClient::initWithTask(task_t owningTask, void *securityID, UInt3
         UC_LOG("client refusé (root requis)");
         return false;
     }
-    if (!IOUserClient2022::initWithTask(owningTask, securityID, type, properties)) return false;
+    if (!IOUserClient::initWithTask(owningTask, securityID, type, properties)) return false;
 
-    // Clés exigées par IOUserClient2022 (TODO(vérifier) les noms dans le SDK).
-    setProperty(kIOUserClientDefaultLockingKey, kOSBooleanTrue);
-    setProperty(kIOUserClientDefaultLockingSetPropertiesKey, kOSBooleanTrue);
-    setProperty(kIOUserClientDefaultLockingSingleThreadExternalMethodKey, kOSBooleanTrue);
-    setProperty(kIOUserClientEntitlementsKey, kOSBooleanFalse);
-
+    lock_ = IOLockAlloc();
     bos_ = new BoSlot[kMaxBos];
-    return bos_ != nullptr;
+    return lock_ != nullptr && bos_ != nullptr;
 }
 
 bool SimpleNvUserClient::start(IOService *provider) {
     gpu_ = OSDynamicCast(SimpleNvGpu, provider);
     if (!gpu_) return false;
-    return IOUserClient2022::start(provider);
+    return IOUserClient::start(provider);
 }
 
 void SimpleNvUserClient::stop(IOService *provider) {
+    if (lock_) IOLockLock(lock_);
     releaseAll();
     gpu_ = nullptr;
-    IOUserClient2022::stop(provider);
+    if (lock_) IOLockUnlock(lock_);
+    IOUserClient::stop(provider);
 }
 
 void SimpleNvUserClient::free() {
     releaseAll();
     if (bos_) { delete[] bos_; bos_ = nullptr; }
-    IOUserClient2022::free();
+    if (lock_) { IOLockFree(lock_); lock_ = nullptr; }
+    IOUserClient::free();
 }
 
 IOReturn SimpleNvUserClient::clientClose() {
+    IOLockLock(lock_);
     releaseAll();
+    IOLockUnlock(lock_);
     terminate();
     return kIOReturnSuccess;
 }
@@ -88,19 +88,36 @@ void SimpleNvUserClient::releaseAll() {
     bytesUsed_ = 0;
 }
 
-IOReturn SimpleNvUserClient::externalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *args) {
-    return dispatchExternalMethod(selector, args, sMethods, kSnvgMethodCount, this, nullptr);
+IOReturn SimpleNvUserClient::externalMethod(uint32_t selector, IOExternalMethodArguments *args,
+                                           IOExternalMethodDispatch *, OSObject *, void *) {
+    if (selector >= kSnvgMethodCount) return kIOReturnUnsupported;
+    // IOUserClient::externalMethod vérifie les tailles déclarées dans sMethods
+    // puis appelle la fonction avec target = this.
+    IOLockLock(lock_);
+    IOReturn r = IOUserClient::externalMethod(selector, args,
+                                              const_cast<IOExternalMethodDispatch *>(&sMethods[selector]),
+                                              this, nullptr);
+    IOLockUnlock(lock_);
+    return r;
 }
 
 // Mapping d'un BO dans le processus : memoryType = handle.
 IOReturn SimpleNvUserClient::clientMemoryForType(UInt32 type, IOOptionBits *options, IOMemoryDescriptor **memory) {
+    if (!memory) return kIOReturnBadArgument;
+    IOLockLock(lock_);
+    IOReturn r = kIOReturnSuccess;
     BoSlot *s = slotFor(type);
-    if (!s || !memory) return kIOReturnBadArgument;
-    if (s->domain != kSnvgBoDomainSysmem) return kIOReturnUnsupported;
-    s->buf.bmd->retain();       // l'appelant (IOUserClient::mapClientMemory64) libère
-    *memory = s->buf.bmd;
+    if (!s) {
+        r = kIOReturnBadArgument;
+    } else if (s->domain != kSnvgBoDomainSysmem) {
+        r = kIOReturnUnsupported;
+    } else {
+        s->buf.bmd->retain();   // l'appelant (IOUserClient::mapClientMemory64) libère
+        *memory = s->buf.bmd;
+    }
+    IOLockUnlock(lock_);
     (void)options;              // cache par défaut : mémoire système cohérente sur x86
-    return kIOReturnSuccess;
+    return r;
 }
 
 // ---------------------------------------------------------------------------

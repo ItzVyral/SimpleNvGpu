@@ -25,7 +25,7 @@ Conséquence : **chaque changement de code impose un redémarrage.** Gardez une 
 | `IOPCIDevice` (configRead*, mapDeviceMemoryWithRegister, getDeviceMemoryWithRegister, setBusMasterEnable) | contrôleur | public, stable |
 | `IOFilterInterruptEventSource` + type `kIOInterruptTypePCIMessaged` | MSI | public |
 | `IOBufferMemoryDescriptor::inTaskWithPhysicalMask`, `IODMACommand` | DMA | public |
-| `IOUserClient2022` + `dispatchExternalMethod` | IOUserClient | public dans les SDK récents. **TODO(vérifier)** signatures et clés `kIOUserClient*Key` dans le SDK 26 |
+| `IOUserClient` + `IOExternalMethodDispatch` | IOUserClient | public, stable (IOUserClient2022 absent de Kernel.framework : constaté en CI) |
 | `IOFramebuffer` (IOGraphicsFamily) | framebuffer | public mais ancien. **TODO(vérifier)** que `Kernel.framework/Headers/IOKit/graphics/IOFramebuffer.h` est toujours dans le SDK 26 |
 | `IOPlatformExpert::getConsoleInfo(PE_Video*)` | framebuffer GOP | public (`pexpert.h`) |
 | `IODeviceTree:/options` (boot-args) | BootArgs.cpp | public, utilisé par `nvram` |

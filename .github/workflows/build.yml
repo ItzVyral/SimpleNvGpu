@@ -23,7 +23,7 @@ jobs:
           xcrun --sdk macosx --show-sdk-version
       - name: Build kext
         # Runners ARM : cross-compilation x86_64. MINOS = version du SDK du runner.
-        run: make -C kext MINOS=$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1).0
+        run: make -k -C kext MINOS=$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1).0
       - name: Check kext
         run: make -C kext check
       - name: Build snvgctl

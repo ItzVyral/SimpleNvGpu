@@ -24,7 +24,8 @@ MINOS     ?= 26.0
 COMMON  := -arch x86_64 -isysroot $(SDK) -mmacosx-version-min=$(MINOS) \
            -mkernel -nostdinc -I$(KHEADERS) -I$(SRC_DIR) \
            -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT \
-           -fno-builtin -fno-common -O2 -g -Wall -Wextra -Wno-unused-parameter
+           -fno-builtin -fno-common -O2 -g -Wall -Wextra -Wno-unused-parameter \
+           -Wno-deprecated-declarations -Wno-inconsistent-missing-override
 CXXFLAGS := $(COMMON) -std=c++17 -fapple-kext -fno-exceptions -fno-rtti
 CFLAGS   := $(COMMON)
 LDFLAGS  := -arch x86_64 -isysroot $(SDK) -mmacosx-version-min=$(MINOS) \

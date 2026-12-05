@@ -25,7 +25,7 @@ Chaque phase est **testée avant la suivante**. Commandes de debug communes : `d
 
 ## Phase 4 : Metal minimal, un triangle
 - **Code** : `metal/` (écrit), backend NVK snvg (plan, docs/nvk-port.md).
-- **Test** : `metal/tests/triangle` via MoltenVK dès maintenant, puis via NVK sur la RTX.
+- **Test** : `metal/tests/triangle` : **validé en CI via MoltenVK** (forme, orientation et culling identiques à Metal d'Apple) ; reste à valider via NVK sur la RTX.
 - **Sortie** : `TRIANGLE OK` avec une orientation identique à Apple, sur la RTX.
 
 ## Phase 5 : compute, textures, performances, stabilité

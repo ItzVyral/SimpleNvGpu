@@ -56,13 +56,13 @@ Application Metal
 
 | Composant | État |
 |---|---|
-| Kext : détection PCI, BAR, registres d'identification, logs | ✅ écrit · 🧪 non testé sur matériel |
+| Kext : détection PCI, BAR, registres d'identification, logs | ✅ compile en CI · 🧪 non testé sur matériel |
 | Kext : interruptions MSI, DMA, buffers mémoire système mappés en userspace | ✅ écrit · 🧪 non testé |
 | Kext : préparation GSP (firmware, ELF, table radix3) | ✅ écrit · 🧪 non testé |
 | Kext : **démarrage matériel de GSP, RPC RM, VM, canaux, exécution** | ⛔ **stub** : formats NVIDIA à recopier depuis open-gpu-kernel-modules |
 | Kext : IOFramebuffer (réutilise le framebuffer GOP, non accéléré) | ✅ écrit · 🧪 non testé |
 | `libsnvg`, `snvgd`, `snvgctl` (userspace) | ✅ écrit · compilé en CI |
-| Couche Metal `SimpleNvMetal` (sous-ensemble de l'API) | ✅ écrit · testable **sans RTX** via MoltenVK |
+| Couche Metal `SimpleNvMetal` (sous-ensemble de l'API) | ✅ **test triangle validé en CI** (via MoltenVK, résultat identique à Metal d'Apple) |
 | Présentation à l'écran via Metal | ⛔ TODO |
 | Portage de NVK (backend `nvkmd/snvg`) | 📝 plan ([docs/nvk-port.md](docs/nvk-port.md)) |
 | Traducteur AIR → SPIR-V | 🔍 outil de découverte prêt, traduction ⛔ stub |

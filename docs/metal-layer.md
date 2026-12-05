@@ -34,8 +34,8 @@ L'app ne plante pas sur un « unrecognized selector », mais peut mal se comport
 | MTLTexture | VkImage OPTIMAL, **toujours en layout GENERAL** |
 | Render pass | `vkCmdBeginRendering` (dynamic rendering, Vulkan 1.3) |
 | Pipeline de rendu | VkPipeline + `VkPipelineRenderingCreateInfo`, viewport/scissor/cull/front/topologie/depth en états dynamiques |
-| `[[buffer(n)]]` | storage buffer, set (0 vertex/kernel, 1 fragment), binding n |
-| `[[texture(n)]]` / `[[sampler(n)]]` | binding 32+n / 48+n |
+| `[[buffer(n)]]` | storage buffer, set 0, binding n (+64 pour l'étage fragment) |
+| `[[texture(n)]]` / `[[sampler(n)]]` | binding 32+n / 48+n (+64 pour l'étage fragment) |
 | Liaison de ressources | **push descriptors** (`VK_KHR_push_descriptor`), aucun pool à gérer |
 | setVertexBytes / setBytes | anneau d'upload host-visible par command buffer |
 | Taille de threadgroup | constantes de spécialisation 0/1/2, une variante de pipeline par taille |

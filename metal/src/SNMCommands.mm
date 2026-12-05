@@ -83,17 +83,23 @@ struct SNMStageState {
     VkSampler    samplers[kSNMMaxSamplers] = {};
 };
 
-// Construit et pousse les descripteurs d'un set à partir de la réflexion.
+// Construit les descripteurs de plusieurs étages et les pousse en UN appel sur
+// le set 0 (seul set push-descriptor autorisé par pipeline layout).
+struct SNMStageBindings { const std::vector<SNMBinding> *bindings; const SNMStageState *state; };
+
 static void SNMPushDescriptors(SNMDevice *dev, VkCommandBuffer cmd, VkPipelineBindPoint bp,
-                               VkPipelineLayout layout, uint32_t set,
-                               const std::vector<SNMBinding> &bindings, const SNMStageState &st) {
-    if (bindings.empty()) return;
+                               VkPipelineLayout layout, std::initializer_list<SNMStageBindings> stages) {
+    size_t total = 0;
+    for (auto &s : stages) total += s.bindings->size();
+    if (!total) return;
     std::vector<VkWriteDescriptorSet> writes;
     std::vector<VkDescriptorBufferInfo> bufInfos;
     std::vector<VkDescriptorImageInfo> imgInfos;
-    bufInfos.reserve(bindings.size());
-    imgInfos.reserve(bindings.size());
-    for (const SNMBinding &b : bindings) {
+    bufInfos.reserve(total);   // pointeurs stables : aucune réallocation
+    imgInfos.reserve(total);
+    for (auto &stage : stages) {
+    const SNMStageState &st = *stage.state;
+    for (const SNMBinding &b : *stage.bindings) {
         VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
         w.dstBinding = b.binding;
         w.descriptorCount = 1;
@@ -121,10 +127,11 @@ static void SNMPushDescriptors(SNMDevice *dev, VkCommandBuffer cmd, VkPipelineBi
         }
         writes.push_back(w);
     }
-    if (writes.size() != bindings.size())
-        SNM_LOG(@"set %u : %zu ressource(s) non liée(s) avant le draw/dispatch", set, bindings.size() - writes.size());
+    }
+    if (writes.size() != total)
+        SNM_LOG(@"%zu ressource(s) non liée(s) avant le draw/dispatch", total - writes.size());
     if (!writes.empty())
-        dev->vk.cmdPushDescriptorSet(cmd, bp, layout, set, (uint32_t)writes.size(), writes.data());
+        dev->vk.cmdPushDescriptorSet(cmd, bp, layout, kSNMSet, (uint32_t)writes.size(), writes.data());
 }
 
 static VkBuffer SNMBufferHandle(id<MTLBuffer> b) {
@@ -355,10 +362,8 @@ static SNMTexture *SNMTex(id<MTLTexture> t) {
 - (bool)flush {
     if (!_pso) { SNM_LOG(@"draw sans pipeline"); return false; }
     VkCommandBuffer cmd = _cb->cmd;
-    SNMPushDescriptors(_cb->dev, cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, _pso->layout, kSNMSetVertexOrKernel,
-                       _pso->stageBindings[0], _stage[0]);
-    SNMPushDescriptors(_cb->dev, cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, _pso->layout, kSNMSetFragment,
-                       _pso->stageBindings[1], _stage[1]);
+    SNMPushDescriptors(_cb->dev, cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, _pso->layout,
+                       {{&_pso->stageBindings[0], &_stage[0]}, {&_pso->stageBindings[1], &_stage[1]}});
     for (uint32_t b = 0; b < kSNMMaxBuffers; b++) {
         if (!(_pso->vertexBufferMask & (1u << b))) continue;
         if (!_stage[0].buffers[b]) { SNM_LOG(@"vertex buffer %u manquant", b); return false; }
@@ -492,8 +497,7 @@ static SNMTexture *SNMTex(id<MTLTexture> t) {
     if (!p) { SNM_LOG(@"pas de variante pour %lux%lux%lu", tg.width, tg.height, tg.depth); return; }
     VkCommandBuffer cmd = _cb->cmd;
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, p);
-    SNMPushDescriptors(_cb->dev, cmd, VK_PIPELINE_BIND_POINT_COMPUTE, _pso->layout, kSNMSetVertexOrKernel,
-                       _pso->bindings, _st);
+    SNMPushDescriptors(_cb->dev, cmd, VK_PIPELINE_BIND_POINT_COMPUTE, _pso->layout, {{&_pso->bindings, &_st}});
     vkCmdDispatch(cmd, (uint32_t)groups.width, (uint32_t)groups.height, (uint32_t)groups.depth);
 }
 

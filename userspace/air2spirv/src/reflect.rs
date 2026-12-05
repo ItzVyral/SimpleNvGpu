@@ -4,10 +4,12 @@
 //! `<fonction>.spv`.
 //!
 //! Convention de liaison (fixée ici, appliquée par le traducteur ET par la couche Metal) :
-//!   - set 0 = étage vertex OU kernel (compute), set 1 = étage fragment ;
+//!   - un seul set (0) pour tous les étages : Vulkan n'autorise qu'un set
+//!     « push descriptor » par pipeline layout ;
 //!   - buffer  [[buffer(n)]]  -> binding n       (n < 31), STORAGE_BUFFER ;
 //!   - texture [[texture(n)]] -> binding 32 + n  (n < 16), SAMPLED_IMAGE ou STORAGE_IMAGE ;
 //!   - sampler [[sampler(n)]] -> binding 48 + n  (n < 16), SAMPLER ;
+//!   - étage fragment : + 64 sur toutes les liaisons ci-dessus ;
 //!   - entrées de vertex [[stage_in]] -> Location = index d'attribut MTLVertexDescriptor ;
 //!   - compute : taille de threadgroup en constantes de spécialisation 0, 1, 2
 //!     (WorkgroupSize), fixées par la couche Metal à chaque dispatch.
@@ -24,14 +26,17 @@ pub struct Binding {
     pub index: u32,   // index Metal (n)
 }
 
+pub const FRAGMENT_BINDING_OFFSET: u32 = 64;
+
 impl Binding {
-    pub fn set(&self, stage: Stage) -> u32 { if stage == Stage::Fragment { 1 } else { 0 } }
-    pub fn vk_binding(&self) -> u32 {
-        match self.kind {
+    pub fn set(&self) -> u32 { 0 }
+    pub fn vk_binding(&self, stage: Stage) -> u32 {
+        let base = match self.kind {
             BindingKind::Buffer => self.index,
             BindingKind::Texture | BindingKind::StorageTexture => 32 + self.index,
             BindingKind::Sampler => 48 + self.index,
-        }
+        };
+        if stage == Stage::Fragment { base + FRAGMENT_BINDING_OFFSET } else { base }
     }
 }
 
@@ -54,7 +59,7 @@ impl Reflection {
                 BindingKind::Sampler => "sampler",
             };
             format!(r#"{{"kind":"{kind}","index":{},"set":{},"binding":{}}}"#,
-                    b.index, b.set(self.stage), b.vk_binding())
+                    b.index, b.set(), b.vk_binding(self.stage))
         }).collect();
         format!(r#"{{"name":"{}","stage":"{stage}","entry":"{}","bindings":[{}]}}"#,
                 self.name, self.entry, b.join(","))
@@ -69,6 +74,6 @@ mod tests {
         let r = Reflection { name: "f".into(), stage: Stage::Fragment, entry: "main".into(),
                              bindings: vec![Binding { kind: BindingKind::Texture, index: 2 }] };
         assert_eq!(r.to_json(),
-            r#"{"name":"f","stage":"fragment","entry":"main","bindings":[{"kind":"texture","index":2,"set":1,"binding":34}]}"#);
+            r#"{"name":"f","stage":"fragment","entry":"main","bindings":[{"kind":"texture","index":2,"set":0,"binding":98}]}"#);
     }
 }

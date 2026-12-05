@@ -46,8 +46,9 @@ Contrat fixé avec la couche Metal :
 {"name":"vertex_main","stage":"vertex","entry":"main",
  "bindings":[{"kind":"buffer","index":0,"set":0,"binding":0}]}
 ```
-`kind` : `buffer` | `texture` | `storage_texture` | `sampler`. Convention : set 0 = vertex
-ou kernel, set 1 = fragment ; binding = n, 32+n ou 48+n.
+`kind` : `buffer` | `texture` | `storage_texture` | `sampler`. Convention : un seul set (0),
+car Vulkan n'autorise qu'un set « push descriptor » par pipeline layout ; binding = n, 32+n ou
+48+n, plus 64 pour l'étage fragment.
 
 ### 5. Particularités à traiter
 - `dispatchThreads` (grille non uniforme) : injecter un test de bornes sur

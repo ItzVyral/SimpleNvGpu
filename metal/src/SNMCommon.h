@@ -78,11 +78,14 @@ VkIndexType          SNMIndexType(MTLIndexType t);
 
 // ---------------------------------------------------------------------------
 // Convention de liaison (identique à userspace/air2spirv/src/reflect.rs)
+// Vulkan n'autorise qu'UN set « push descriptor » par pipeline layout
+// (VUID-VkPipelineLayoutCreateInfo-pSetLayouts-00293) : tout est dans le set 0,
+// les liaisons de l'étage fragment sont décalées de 64.
 // ---------------------------------------------------------------------------
 
 enum : uint32_t {
-    kSNMSetVertexOrKernel = 0,
-    kSNMSetFragment       = 1,
+    kSNMSet               = 0,
+    kSNMFragmentOffset    = 64,
     kSNMMaxBuffers        = 31,
     kSNMMaxTextures       = 16,
     kSNMMaxSamplers       = 16,
@@ -170,7 +173,7 @@ struct SNMBinding {
 @public
     VkPipeline              pipeline;
     VkPipelineLayout        layout;
-    VkDescriptorSetLayout   setLayouts[2];
+    VkDescriptorSetLayout   setLayout;          // set 0 unique (vertex + fragment)
     std::vector<SNMBinding> stageBindings[2];   // [0] vertex, [1] fragment
     uint32_t                vertexBufferMask;   // index Metal utilisés comme vertex input
 }

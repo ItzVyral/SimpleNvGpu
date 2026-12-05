@@ -18,16 +18,19 @@ static VkDescriptorType SNMDescriptorType(SNMBindingKind k) {
     return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
 }
 
-static VkDescriptorSetLayout SNMCreateSetLayout(SNMVk *vk, const std::vector<SNMBinding> &bindings,
-                                                VkShaderStageFlags stages) {
+// Un seul set push-descriptor : les liaisons de plusieurs étages y sont fusionnées.
+static VkDescriptorSetLayout SNMCreateSetLayout(SNMVk *vk,
+        const std::vector<std::pair<const std::vector<SNMBinding> *, VkShaderStageFlags>> &stages) {
     std::vector<VkDescriptorSetLayoutBinding> b;
-    for (auto &x : bindings) {
-        VkDescriptorSetLayoutBinding l{};
-        l.binding = x.binding;
-        l.descriptorType = SNMDescriptorType(x.kind);
-        l.descriptorCount = 1;
-        l.stageFlags = stages;
-        b.push_back(l);
+    for (auto &st : stages) {
+        for (auto &x : *st.first) {
+            VkDescriptorSetLayoutBinding l{};
+            l.binding = x.binding;
+            l.descriptorType = SNMDescriptorType(x.kind);
+            l.descriptorCount = 1;
+            l.stageFlags = st.second;
+            b.push_back(l);
+        }
     }
     VkDescriptorSetLayoutCreateInfo ci{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
     ci.flags = VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR;
@@ -184,11 +187,11 @@ static void SNMFunctionSetup(SNMFunction *f, SNMDevice *d, NSString *name, MTLFu
     stageBindings[0] = vfn->bindings;
     if (ffn) stageBindings[1] = ffn->bindings;
 
-    setLayouts[0] = SNMCreateSetLayout(vk, stageBindings[0], VK_SHADER_STAGE_VERTEX_BIT);
-    setLayouts[1] = SNMCreateSetLayout(vk, stageBindings[1], VK_SHADER_STAGE_FRAGMENT_BIT);
+    setLayout = SNMCreateSetLayout(vk, {{&stageBindings[0], VK_SHADER_STAGE_VERTEX_BIT},
+                                        {&stageBindings[1], VK_SHADER_STAGE_FRAGMENT_BIT}});
     VkPipelineLayoutCreateInfo plci{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-    plci.setLayoutCount = 2;
-    plci.pSetLayouts = setLayouts;
+    plci.setLayoutCount = 1;
+    plci.pSetLayouts = &setLayout;
     if (vkCreatePipelineLayout(vk->device, &plci, nullptr, &layout) != VK_SUCCESS) {
         if (error) *error = SNMError(21, @"vkCreatePipelineLayout");
         return nil;
@@ -325,7 +328,7 @@ static void SNMFunctionSetup(SNMFunction *f, SNMDevice *d, NSString *name, MTLFu
     if (!d) return;
     if (pipeline) vkDestroyPipeline(d->vk.device, pipeline, nullptr);
     if (layout) vkDestroyPipelineLayout(d->vk.device, layout, nullptr);
-    for (auto l : setLayouts) if (l) vkDestroyDescriptorSetLayout(d->vk.device, l, nullptr);
+    if (setLayout) vkDestroyDescriptorSetLayout(d->vk.device, setLayout, nullptr);
 }
 
 - (id<MTLDevice>)device { return _device; }
@@ -352,7 +355,7 @@ static void SNMFunctionSetup(SNMFunction *f, SNMDevice *d, NSString *name, MTLFu
     _function = fn;
     bindings = fn->bindings;
     SNMVk *vk = &device->vk;
-    setLayout = SNMCreateSetLayout(vk, bindings, VK_SHADER_STAGE_COMPUTE_BIT);
+    setLayout = SNMCreateSetLayout(vk, {{&bindings, VK_SHADER_STAGE_COMPUTE_BIT}});
     VkPipelineLayoutCreateInfo plci{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
     plci.setLayoutCount = 1;
     plci.pSetLayouts = &setLayout;

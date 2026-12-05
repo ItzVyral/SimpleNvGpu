@@ -86,6 +86,16 @@ jobs:
         run: |
           export VK_DRIVER_FILES=$(brew --prefix)/etc/vulkan/icd.d/MoltenVK_icd.json
           make -C metal/tests/triangle run VULKAN_SDK=$(brew --prefix) ARCH="-arch $(uname -m)"
+      - name: Diagnostic SimpleNvMetal (backtrace si échec)
+        if: always()
+        continue-on-error: true
+        working-directory: metal/tests/triangle
+        run: |
+          export VK_DRIVER_FILES=$(brew --prefix)/etc/vulkan/icd.d/MoltenVK_icd.json
+          export VK_LOADER_DEBUG=error,warn
+          lldb --batch \
+            -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=$PWD/../../build/libSimpleNvMetal.dylib SNM_SPIRV_DIR=$PWD/build/spirv SNM_ANY_DEVICE=1 VK_DRIVER_FILES=$VK_DRIVER_FILES" \
+            -o run -k "thread backtrace all" -k "register read" -- ./triangle
       - uses: actions/upload-artifact@v4
         with:
           name: SimpleNvMetal-${{ runner.arch }}

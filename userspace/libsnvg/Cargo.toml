@@ -1,0 +1,11 @@
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+[package]
+name = "libsnvg"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+description = "Accès userspace au kext SimpleNvGpu (IOKit, uAPI docs/uapi.md)"
+
+[lib]
+# rlib pour snvgd ; staticlib pour le backend C de NVK (nvkmd « snvg »).
+crate-type = ["rlib", "staticlib"]

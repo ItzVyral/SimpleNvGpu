@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Installation :
+    sudo cp target/release/snvgd /usr/local/libexec/snvgd
+    sudo cp com.simplenvgpu.snvgd.plist /Library/LaunchDaemons/
+    sudo chown root:wheel /Library/LaunchDaemons/com.simplenvgpu.snvgd.plist
+    sudo launchctl bootstrap system /Library/LaunchDaemons/com.simplenvgpu.snvgd.plist
+  Log : /var/log/snvgd.log
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.simplenvgpu.snvgd</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/libexec/snvgd</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<false/>
+	<key>StandardOutPath</key>
+	<string>/var/log/snvgd.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/snvgd.log</string>
+</dict>
+</plist>

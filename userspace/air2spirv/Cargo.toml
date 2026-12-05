@@ -1,0 +1,10 @@
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+[package]
+name = "air2spirv"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+description = "Traduction AIR (Metal) -> SPIR-V (Vulkan) — outil de découverte + squelette"
+
+# Aucune dépendance volontairement : compile partout, y compris sans LLVM.
+# Le backend de traduction ajoutera `rspirv` (émission SPIR-V), voir docs/air2spirv.md.

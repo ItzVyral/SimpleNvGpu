@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>SimpleNvGpu</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.simplenvgpu.SimpleNvGpu</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>SimpleNvGpu</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.3.0</string>
+	<key>CFBundleVersion</key>
+	<string>0.3.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<!-- Contrôleur : n'importe quelle fonction NVIDIA ; probe() ne garde que la classe display (0x03). -->
+		<key>SimpleNvGpu</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.simplenvgpu.SimpleNvGpu</string>
+			<key>IOClass</key>
+			<string>SimpleNvGpu</string>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+			<key>IOPCIMatch</key>
+			<string>0x000010de&amp;0x0000ffff</string>
+			<!-- Catégorie propre : cohabite avec un éventuel framebuffer générique sur le même IOPCIDevice. -->
+			<key>IOMatchCategory</key>
+			<string>SimpleNvGpu</string>
+			<key>IOProbeScore</key>
+			<integer>1000</integer>
+			<key>IOUserClientClass</key>
+			<string>SimpleNvUserClient</string>
+		</dict>
+		<!-- Framebuffer : matche sur le nub SimpleNvGpu ; actif seulement avec -snvgfb. -->
+		<key>SimpleNvFramebuffer</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.simplenvgpu.SimpleNvGpu</string>
+			<key>IOClass</key>
+			<string>SimpleNvFramebuffer</string>
+			<key>IOProviderClass</key>
+			<string>SimpleNvGpu</string>
+			<key>IOMatchCategory</key>
+			<string>IOFramebuffer</string>
+			<key>IOProbeScore</key>
+			<integer>1000</integer>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.iokit.IOPCIFamily</key>
+		<string>2.9</string>
+		<key>com.apple.iokit.IOGraphicsFamily</key>
+		<string>1.0.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0.0</string>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+[workspace]
+resolver = "2"
+members = ["libsnvg", "snvgd", "air2spirv"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+license-file = "../LICENSE"

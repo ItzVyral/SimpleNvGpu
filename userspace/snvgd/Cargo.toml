@@ -1,0 +1,10 @@
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+[package]
+name = "snvgd"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+description = "Démon SimpleNvGpu : pousse les firmwares au boot et démarre GSP"
+
+[dependencies]
+libsnvg = { path = "../libsnvg" }

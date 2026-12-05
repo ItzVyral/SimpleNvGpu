@@ -1,0 +1,9 @@
+build/
+target/
+*.o
+*.dSYM/
+.DS_Store
+xcuserdata/
+DerivedData/
+metal/tests/triangle/triangle
+tools/snvgctl/snvgctl

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  À fusionner dans config.plist > DeviceProperties > Add.
+  REMPLACER le chemin PCI par celui de votre RTX (gfxutil -f display).
+  Ne JAMAIS ajouter device-id / AAPL,ig-platform-id d'une autre carte.
+-->
+<plist version="1.0">
+<dict>
+	<key>PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)</key>
+	<dict>
+		<key>model</key>
+		<string>NVIDIA GeForce RTX 5070 Ti</string>
+		<key>AAPL,slot-name</key>
+		<string>Slot-1</string>
+		<key>device_type</key>
+		<string>VGA compatible controller</string>
+	</dict>
+</dict>
+</plist>

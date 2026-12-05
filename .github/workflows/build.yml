@@ -1,0 +1,94 @@
+# SimpleNvGpu — compilation continue (aucun test matériel possible en CI).
+# Copyright (c) 2026 ItzVyral — voir LICENSE.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kext:
+    name: Kext (x86_64)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+      - name: Build kext
+        # Runners ARM : cross-compilation x86_64. MINOS = version du SDK du runner.
+        run: make -C kext MINOS=$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1).0
+      - name: Check kext
+        run: make -C kext check
+      - name: Build snvgctl
+        run: make -C tools/snvgctl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleNvGpu-kext
+          path: |
+            kext/build/SimpleNvGpu.kext
+            tools/snvgctl/snvgctl
+            opencore/
+            LICENSE
+
+  rust:
+    name: Userspace Rust
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+          components: clippy, rustfmt
+      - name: Tests (ABI, parseur AIR)
+        working-directory: userspace
+        run: cargo test --workspace
+      - name: Clippy
+        working-directory: userspace
+        run: cargo clippy --workspace -- -D warnings
+      - name: Build release x86_64
+        working-directory: userspace
+        run: cargo build --workspace --release --target x86_64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleNvGpu-userspace
+          path: |
+            userspace/target/x86_64-apple-darwin/release/snvgd
+            userspace/target/x86_64-apple-darwin/release/airdump
+            userspace/target/x86_64-apple-darwin/release/air2spirv
+            userspace/target/x86_64-apple-darwin/release/libsnvg.a
+            userspace/libsnvg/include/snvg.h
+            userspace/launchd/
+            LICENSE
+
+  metal:
+    name: Couche Metal (SimpleNvMetal)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vulkan (Homebrew)
+        run: brew install vulkan-headers vulkan-loader molten-vk glslang
+      - name: Build dylib
+        run: |
+          make -C metal VULKAN_SDK=$(brew --prefix) ARCH="-arch $(uname -m)" \
+            MINOS=$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1).0
+      - name: Build test triangle
+        run: make -C metal/tests/triangle all VULKAN_SDK=$(brew --prefix) ARCH="-arch $(uname -m)"
+      - name: Run test triangle (indicatif)
+        # Les runners virtualisés n'exposent pas toujours un GPU Metal utilisable.
+        continue-on-error: true
+        run: |
+          export VK_DRIVER_FILES=$(brew --prefix)/etc/vulkan/icd.d/MoltenVK_icd.json
+          make -C metal/tests/triangle run VULKAN_SDK=$(brew --prefix) ARCH="-arch $(uname -m)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleNvMetal-${{ runner.arch }}
+          path: |
+            metal/build/libSimpleNvMetal.dylib
+            LICENSE

@@ -227,7 +227,7 @@ Ce projet n'est ni affilié, ni approuvé, ni soutenu par eux.
 
 ## Licence
 
-**Copyright (c) 2026 ItzVyral.** Licence **non commerciale** : voir [LICENSE](LICENSE).
+**Copyright (c) 2026 ItzVyral.** Licence **non commerciale** : voir [LICENSE.md](LICENSE.md).
 En résumé : usage, modification et partage autorisés **hors de tout usage commercial**. Les
 mentions « Copyright (c) 2026 ItzVyral » ne doivent **jamais** être retirées. Le logiciel est
 expérimental et fourni tel quel, sans garantie.

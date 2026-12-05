@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // Test « triangle » (phase 4) : rendu hors écran 64x64, relecture, vérification.
 //
 // Le même binaire s'exécute :

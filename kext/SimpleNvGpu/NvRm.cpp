@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 #include "NvRm.hpp"
 #include "NvGsp.hpp"
 

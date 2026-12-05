@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // SimpleNvGpu — lecteur ELF64 minimal (format standard System V, rien de spécifique à NVIDIA).
 // Sert à lire l'image GSP-RM, distribuée sous forme d'ELF avec des sections
 // nommées. Les noms de section NVIDIA sont dans NvGsp.cpp, marqués TODO.

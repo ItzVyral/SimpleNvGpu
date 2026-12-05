@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // SNMDevice <MTLDevice> — point d'entrée des applications.
 //
 // Camouflage (docs/metal-layer.md § Camouflage), via variables d'environnement :

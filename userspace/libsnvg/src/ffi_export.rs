@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! API C de libsnvg, consommée par le backend NVK `nvkmd/snvg` (docs/nvk-port.md).
 //! Prototypes : userspace/libsnvg/include/snvg.h. Toutes les fonctions renvoient
 //! un IOReturn (0 = succès).

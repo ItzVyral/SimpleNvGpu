@@ -1,5 +1,5 @@
 # SimpleNvGpu — compilation continue (aucun test matériel possible en CI).
-# Copyright (c) 2026 ItzVyral — voir LICENSE.
+# Copyright (c) 2026 ItzVyral — voir LICENSE.md.
 name: build
 
 on:
@@ -35,7 +35,7 @@ jobs:
             kext/build/SimpleNvGpu.kext
             tools/snvgctl/snvgctl
             opencore/
-            LICENSE
+            LICENSE.md
 
   rust:
     name: Userspace Rust
@@ -65,7 +65,7 @@ jobs:
             userspace/target/x86_64-apple-darwin/release/libsnvg.a
             userspace/libsnvg/include/snvg.h
             userspace/launchd/
-            LICENSE
+            LICENSE.md
 
   metal:
     name: Couche Metal (SimpleNvMetal)
@@ -91,4 +91,4 @@ jobs:
           name: SimpleNvMetal-${{ runner.arch }}
           path: |
             metal/build/libSimpleNvMetal.dylib
-            LICENSE
+            LICENSE.md

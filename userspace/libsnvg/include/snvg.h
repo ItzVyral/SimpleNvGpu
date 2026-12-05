@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 /* libsnvg — API C (implémentée en Rust, userspace/libsnvg/src/ffi_export.rs).
  * Les structures sont celles de kext/SimpleNvGpu/SimpleNvShared.h.
  * Toutes les fonctions renvoient un IOReturn / kern_return_t (0 = succès). */

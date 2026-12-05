@@ -1,4 +1,4 @@
-# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 # SimpleNvGpu — build du kext sans projet Xcode (Xcode ou Command Line Tools requis).
 # À lancer sur macOS 26 (le Hackintosh lui-même convient) : `make`, puis `make check`.
 #

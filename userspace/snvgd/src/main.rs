@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! snvgd — démon de démarrage SimpleNvGpu (lancé par launchd, root).
 //!
 //! 1. attend que le service SimpleNvGpu soit publié ;

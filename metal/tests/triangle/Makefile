@@ -1,4 +1,4 @@
-# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 # Test triangle : référence Apple Metal vs SimpleNvMetal.
 # Prérequis : Xcode + composant Metal Toolchain (xcrun metal), glslangValidator (Vulkan SDK).
 

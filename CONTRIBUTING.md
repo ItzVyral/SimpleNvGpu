@@ -4,7 +4,7 @@ Merci de votre intérêt ! Les contributions sont les bienvenues : rapports de t
 corrections, documentation, rétro-ingénierie sourcée, code.
 
 ## Avant tout
-- Lisez le [README](README.md) et la [LICENSE](LICENSE) : projet **expérimental**, licence
+- Lisez le [README](README.md) et la [LICENSE.md](LICENSE.md) : projet **expérimental**, licence
   **non commerciale**. La mention « Copyright (c) 2026 ItzVyral » doit être conservée.
 - En ouvrant une Pull Request, vous acceptez que votre contribution soit distribuée
   sous cette licence et vous garantissez en avoir le droit.

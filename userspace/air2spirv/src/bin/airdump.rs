@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! airdump — inventaire d'un fichier AIR (.air ou .ll) pour construire la table
 //! de correspondance AIR -> SPIR-V.
 //!

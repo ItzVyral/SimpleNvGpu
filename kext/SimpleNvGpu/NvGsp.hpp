@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // SimpleNvGpu — GSP (GPU System Processor).
 //
 // Ce qui est IMPLÉMENTÉ (sans aucune écriture GPU) :

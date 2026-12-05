@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! air2spirv — traduction des shaders Metal compilés (AIR) vers SPIR-V.
 //!
 //! AIR (Apple IR) est du bitcode LLVM : métadonnées nommées et appels à des

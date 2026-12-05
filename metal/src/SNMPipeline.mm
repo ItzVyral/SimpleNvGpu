@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // Bibliothèques, fonctions et pipelines.
 //
 // Une fonction = un module SPIR-V + sa réflexion JSON (format défini dans

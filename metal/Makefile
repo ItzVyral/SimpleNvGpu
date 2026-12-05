@@ -1,4 +1,4 @@
-# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+# SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 # SimpleNvMetal — couche Metal -> Vulkan (dylib injectable).
 #
 # Prérequis : Xcode (SDK macOS 26) et un loader Vulkan + headers :

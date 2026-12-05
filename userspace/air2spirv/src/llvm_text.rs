@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! Lecture minimale de LLVM IR **textuel** (.ll), sans dépendre de LLVM.
 //! Suffisant pour la découverte (airdump) : ce n'est pas un parseur complet.
 

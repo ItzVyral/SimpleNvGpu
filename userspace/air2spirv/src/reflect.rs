@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! Format de réflexion produit pour chaque fonction de shader : contrat avec la
 //! couche Metal (metal/src/SNMPipeline.mm). Fichier `<fonction>.json` à côté de
 //! `<fonction>.spv`.

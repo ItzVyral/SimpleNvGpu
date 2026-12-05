@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! libsnvg — accès au kext SimpleNvGpu depuis userspace.
 //!
 //! Utilise uniquement l'API C publique d'IOKit.framework (IOServiceMatching,

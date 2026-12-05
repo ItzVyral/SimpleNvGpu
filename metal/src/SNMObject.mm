@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // SNMObject — filet de sécurité : une méthode de protocole Metal non implémentée
 // est loguée et renvoie 0/nil au lieu de lever « unrecognized selector ».
 #import "SNMCommon.h"

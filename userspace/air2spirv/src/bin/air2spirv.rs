@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! air2spirv — CLI de traduction (appelée par la couche Metal pour les .metallib).
 //!
 //!   air2spirv <entrée.air|.ll> -o <dossier>

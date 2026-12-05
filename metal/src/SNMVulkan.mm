@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // Contexte Vulkan 1.3 : instance, choix du GPU, device, utilitaires.
 #import "SNMCommon.h"
 #include <cstring>

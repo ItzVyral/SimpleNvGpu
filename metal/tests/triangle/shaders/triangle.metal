@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // Référence Metal (exécutée par Metal d'Apple). Équivalent GLSL : triangle.vert / triangle.frag.
 #include <metal_stdlib>
 using namespace metal;

@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! Déclarations FFI minimales : IOKit.framework, CoreFoundation et Mach (API C publiques).
 //! Signatures recopiées des headers IOKit/IOKitLib.h, mach/*.h (SDK macOS).
 

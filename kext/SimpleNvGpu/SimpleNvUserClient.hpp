@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // SimpleNvGpu — IOUserClient (snvgctl, snvgd, et le backend NVK « snvg »).
 //
 // IOUserClient classique avec table IOExternalMethodDispatch : IOKit vérifie le

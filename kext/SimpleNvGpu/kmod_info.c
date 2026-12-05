@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 // Équivalent du fichier <produit>_info.c que Xcode génère pour les kexts.
 // Nécessaire uniquement pour la compilation via le Makefile.
 #include <mach/mach_types.h>

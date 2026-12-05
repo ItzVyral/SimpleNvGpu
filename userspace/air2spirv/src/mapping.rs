@@ -1,4 +1,4 @@
-// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.
+// SimpleNvGpu — Copyright (c) 2026 ItzVyral. Licence non commerciale : voir LICENSE.md.
 //! Table de correspondance intrinsèque AIR -> construction SPIR-V.
 //!
 //! VIDE VOLONTAIREMENT. Chaque entrée doit être justifiée par une observation
